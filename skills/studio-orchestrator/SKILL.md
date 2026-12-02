@@ -1,4 +1,4 @@
----
+ ---
 name: studio-orchestrator
 description: Multi-phase production studio director for AI agents (YouTube workflows, animation, voiceover, and 3D game development). Enforces strict role switching and context isolation across production phases while delegating skill discovery to skill-upgrader-and-fetcher.
 ---
@@ -36,9 +36,9 @@ Whenever the user initiates or transitions between tasks:
 * **Trigger:** User asks to produce the video, animation, or voiceover from the script (e.g., *"Turn this script into an animated video with voiceover"*).
 * **Execution:**
   * Sequentially activate single-purpose skills:
-    1. Voiceover / TTS generation based on `02_script.md`.
-    2. Visual asset / animation generation (Blender, After Effects, or structured video generation prompts).
-    3. Automated timeline assembly (`FFmpeg` / ExtendScript).
+    1. **Google-First Voiceover / TTS:** Generate voiceover audio from `02_script.md` prioritizing **Google ecosystem tools** (Gemini native audio/speech, Google Cloud Text-to-Speech, Google Vids AI voice, or Python `gTTS` / `edge-tts` for zero-cost local synthesis) — avoid paid third-party TTS APIs unless explicitly requested.
+    2. **Visual Asset & Animation:** Generate 2D/3D scenes or sprite animations (Blender, After Effects, or structured prompts for Google Flow / Veo).
+    3. **Automated Assembly:** Stitch audio and video tracks using `FFmpeg` or After Effects ExtendScript.
   * **Output Artifact:** Rendered assets and final cut in `03_production/`.
 
 ### Phase 4: Game Development Director (`gamedev-director`)
@@ -53,4 +53,3 @@ Whenever the user initiates or transitions between tasks:
 ## Handoff Protocol
 Once a phase artifact is written to disk, stop execution and prompt the user:
 > *"Phase complete (`<filename>` saved). Ready to switch to the next department?"*
-
